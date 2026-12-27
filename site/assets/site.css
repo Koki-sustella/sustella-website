@@ -72,7 +72,7 @@ section{padding:128px 0}
 
 /* Intro */
 .intro{padding:120px 0 40px}
-.intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:start}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
 .intro-lead{font-size:clamp(17px,1.55vw,21px);line-height:2.1;color:var(--navy);letter-spacing:.04em}
 .pillars li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
 .pillars li:first-child{border-top:1px solid var(--line)}
