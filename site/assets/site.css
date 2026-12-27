@@ -205,7 +205,7 @@ section{padding:128px 0}
 .team-lead .strength-list h3{color:var(--navy);font-size:16px}
 .team-lead .strength-list p{color:var(--muted);font-size:13px}
 .representative{background:var(--navy);color:var(--ivory)}
-.representative-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);gap:88px;align-items:center}
+.representative-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);gap:88px;align-items:end}
 .representative-title{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:6px}
 .representative-name{font-size:28px;font-weight:500;letter-spacing:.14em;margin-bottom:28px}
 .representative-intro{color:#E3DACD;margin-bottom:28px}
@@ -213,7 +213,7 @@ section{padding:128px 0}
 .representative-profile ul li:first-child{border-top:1px solid var(--line-on-navy)}
 .representative-profile ul li .star{transform:translateY(1px)}
 .representative-photo{position:relative;display:block;margin:0}
-.representative-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:12px}
+.representative-photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:12px}
 
 /* Company page */
 .company-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:88px;align-items:start}
