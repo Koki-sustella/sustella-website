@@ -370,3 +370,5 @@ section{padding:128px 0}
 .company-solo{max-width:880px}
 .company-solo .profile-download{max-width:420px;margin:56px auto 0}
 @media (max-width:760px){.company-solo .profile-download{margin-top:40px;max-width:none}}
+.sp-br{display:none}
+@media (max-width:760px){.sp-br{display:inline}}
