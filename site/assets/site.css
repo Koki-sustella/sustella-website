@@ -211,6 +211,7 @@ section{padding:128px 0}
 .team-lead .strength-list{border-top-color:var(--line);margin:56px 0 0;grid-column:1/-1}
 .team-lead .strength-list h3{color:var(--navy);font-size:16px}
 .team-lead .strength-list p{color:var(--muted);font-size:13px}
+@media (min-width:761px){.team-lead .strength-list{gap:0}.team-lead .strength-list li{text-align:center}}
 .representative{background:var(--navy);color:var(--ivory)}
 .representative-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);gap:88px;align-items:end}
 .representative-title{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:6px}
