@@ -66,9 +66,6 @@ section{padding:128px 0}
 .hero h1{font-size:clamp(30px,2.75vw,40px);line-height:1.75;letter-spacing:.08em;text-shadow:0 2px 24px rgba(13,27,42,.25)}
 .hero .btn{margin-top:48px}
 .hero-note{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:12px;color:#E3DACD;letter-spacing:.08em}
-.scroll-cue{position:absolute;z-index:1;left:clamp(56px,8vw,140px);bottom:36px;display:flex;align-items:center;gap:14px;font:500 10px/1 'Work Sans',sans-serif;letter-spacing:.32em;color:#D9D0C3}
-.scroll-cue:after{content:'';width:56px;height:1px;background:linear-gradient(90deg,var(--gold) 50%,rgba(201,162,75,.25) 50%);background-size:200% 100%;animation:cue 2.4s ease-in-out infinite}
-@keyframes cue{from{background-position:100% 0}to{background-position:-100% 0}}
 
 /* Intro */
 .intro{padding:120px 0 40px}
@@ -261,7 +258,7 @@ section{padding:128px 0}
 /* Reveal on scroll */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .js .reveal.is-visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.scroll-cue:after{animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 
 @media (max-width:1080px){
  .site-nav{gap:22px;font-size:12px}
@@ -294,7 +291,6 @@ section{padding:128px 0}
  .hero-copy{padding:0 24px}
  .hero h1{font-size:29px}
  .hero .btn{margin-top:34px}
- .scroll-cue{left:24px;bottom:28px}
  .intro{padding:84px 0 20px}
  .intro-grid,.goal-grid,.concerns-grid,.team-grid,.team-lead,.service-detail,.representative-profile,.company-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
  .intro-lead{font-size:18px}
