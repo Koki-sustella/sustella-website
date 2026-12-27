@@ -176,10 +176,10 @@ FAQ = [('相談はどのように進みますか？', 'オンライン（30分�
        ('契約の際は、どんな手続きがありますか？', '業務委託契約と秘密保持契約（NDA）を締結します。'),
        ('予約サイトのログイン情報は、どう管理されますか？', '専用ツールで暗号化して管理しています。')]
 service = f'''{page_hero("page-service", "SERVICES", "サービス内容")}
-<section class="support-styles" id="support-styles" aria-labelledby="styles-title"><div class="wrap"><p class="svc-lead reveal">株式会社SUSTELLAは、大阪市北区を拠点に、全国のホテル・旅館を支援しています。宿の体制に合わせて、日々の業務の代行と、伴走しながら自走を支援するコンサルティングを行います。</p>
-<div class="section-head reveal"><div><p class="eyebrow">SUPPORT STYLES</p><h2 id="styles-title">宿に合わせた2つの支援</h2></div></div>
-<div class="reveal">{compare_html}<p class="compare-note">どちらが合うか分からない場合も、ご相談ください。ヒアリングは無料で承ります。</p></div></div></section>
-<section class="services-detail"><div class="wrap">{svc_rows}</div></section>
+<section class="services-detail"><div class="wrap"><p class="svc-lead reveal">株式会社SUSTELLAは、大阪市北区を拠点に、全国のホテル・旅館を支援しています。宿の体制に合わせて、日々の業務の代行と、伴走しながら自走を支援するコンサルティングを行います。</p>
+{svc_rows}</div></section>
+<section class="support-styles" id="support-styles" aria-labelledby="styles-title"><div class="wrap"><div class="styles-inner"><div class="section-head reveal"><div><p class="eyebrow">SUPPORT STYLES</p><h2 id="styles-title">宿に合わせた2つの支援</h2></div></div>
+<div class="reveal">{compare_html}<p class="compare-note">どちらが合うか分からない場合も、ご相談ください。ヒアリングは無料で承ります。</p></div></div></div></section>
 <section class="plans" id="plans" aria-labelledby="plans-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">SOLUTIONS</p><h2 id="plans-title">一つひとつの宿に、最適な支援を</h2></div></div>
 <div class="reveal"><table class="plans-table"><thead><tr><th scope="col">プラン</th><th scope="col">内容</th><th scope="col">契約期間の目安</th></tr></thead><tbody><tr><th scope="row">レベニューマネジメント業務</th><td data-column="内容">市場分析・需要予測にもとづく価格最適化<br>販売チャネルの運用、定例報告</td><td data-column="契約期間の目安">6か月〜</td></tr><tr><th scope="row">販売サイト全般の運用代行</th><td data-column="内容">OTA・自社サイトのプラン登録、掲載内容の更新など</td><td data-column="契約期間の目安">スポット・継続</td></tr><tr><th scope="row">プロジェクト伴走</th><td data-column="内容">ブランドの再構築、レベニューマネジメント体制の構築<br>業務マニュアルの作成など</td><td data-column="契約期間の目安">3か月〜</td></tr><tr><th scope="row">社内研修</th><td data-column="内容">宿泊業をテーマにした社員研修</td><td data-column="契約期間の目安">半日〜</td></tr></tbody></table>
 <div class="price-block reveal" id="price"><p class="eyebrow">PRICE</p><h2>料金</h2><dl class="price-list">{"".join(f'<div><dt>{h}</dt><dd>{t}</dd></div>' for h, t in PRICES)}</dl><p class="price-note">ご相談・ヒアリングは無料で承ります。</p></div><div class="plans-consult"><a class="btn" href="/downloads/">サービス資料を見る</a><a class="btn solid" href="/contact/">まずは、お気軽にご相談ください。</a></div>

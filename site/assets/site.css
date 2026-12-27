@@ -382,7 +382,8 @@ section{padding:128px 0}
 .services-area p{font-size:15px;color:var(--navy)}
 
 /* Service: lead + two support styles */
-.support-styles{padding-bottom:0}
+.support-styles{padding-top:0}
+.styles-inner{padding-top:96px;border-top:1px solid var(--line)}
 .svc-lead{max-width:760px;margin-bottom:88px;font-size:16px;line-height:2.1}
 .styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .style-col h3{padding-bottom:16px;border-bottom:1px solid var(--navy);font-size:20px;font-weight:500;color:var(--navy)}
@@ -392,8 +393,6 @@ section{padding:128px 0}
 .style-list dd{margin:6px 0 0;font-size:14px;line-height:1.9}
 @media (min-width:761px){.styles-grid{grid-template-rows:repeat(5,auto);row-gap:0}.style-col{display:grid;grid-row:span 5;grid-template-rows:subgrid}.style-list{display:contents}}
 .compare-note{margin-top:24px;font-size:14px}
-.support-styles + .services-detail{padding-top:96px}
-.support-styles + .services-detail .service-detail:first-of-type{border-top:1px solid var(--line);padding-top:72px}
 
 /* Service: price */
 .price-block{margin-top:96px}
@@ -431,8 +430,7 @@ section{padding:128px 0}
  .svc-lead{margin-bottom:56px;font-size:15px}
  .styles-grid{grid-template-columns:1fr;gap:48px}
  .style-col h3{font-size:18px}
- .support-styles + .services-detail{padding-top:64px}
- .support-styles + .services-detail .service-detail:first-of-type{padding-top:56px}
+ .styles-inner{padding-top:64px}
  .price-block{margin-top:64px}
  .price-list div{grid-template-columns:1fr;gap:4px;padding:18px 0}
  .svc-more{margin-top:40px;padding-top:32px}
