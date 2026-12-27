@@ -41,7 +41,7 @@ def header(current, overlay=False):
 
 
 FOOTER = f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/" aria-label="SUSTELLA トップ"><span class="wordmark">SUSTELLA{WSTAR}</span><small>REVENUE &amp; BRAND CONSULTING</small></a><p class="footer-name">株式会社SUSTELLA</p><p class="footer-address">〒530-0017　大阪府大阪市北区角田町8-1<br>大阪梅田ツインタワーズ・ノース19階</p></div>
-<nav class="footer-nav" aria-label="フッターナビゲーション"><a href="/">TOP</a><a href="/#process">支援の流れ</a><a href="/service/">サービス内容</a><a href="/#articles">記事・コラム</a><a href="/works/">支援実績</a><a href="/company/">会社概要</a><a href="/about/">SUSTELLAについて</a><a href="/contact/">お問い合わせ</a></nav></div>
+<nav class="footer-nav" aria-label="フッターナビゲーション"><a href="/">TOP</a><a href="/#process">支援の流れ</a><a href="/service/">サービス内容</a><a href="/#articles">記事・コラム</a><a href="/works/">支援実績</a><a href="/company/">会社概要</a><a href="/faq/">よくあるご質問</a><a href="/contact/">お問い合わせ</a><a href="/about/">SUSTELLAについて</a></nav></div>
 <div class="footer-bottom"><div class="footer-credit"><small>Photo by Nami Kitamura</small><small>&copy; SUSTELLA Inc.</small></div><a href="/analytics-info.html">アクセス解析について</a></div></div></footer>'''
 
 CTA_BAND = f'''<section class="cta-band" id="contact" aria-labelledby="cta-title">{pic("cta", "", 1920, 1080)}<div class="wrap reveal"><p class="eyebrow">CONTACT</p><h2 id="cta-title">宿のこれからを<br>一緒に考えませんか。</h2><p>ご相談・ヒアリングは無料で承ります。</p><a class="btn on-dark" href="/contact/">お問い合わせ</a></div></section>'''
@@ -173,9 +173,8 @@ service = f'''{page_hero("page-service", "SERVICES", "サービス内容")}
 <section class="services-detail"><div class="wrap">{svc_rows}</div></section>
 <section class="plans" id="plans" aria-labelledby="plans-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">SOLUTIONS</p><h2 id="plans-title">一つひとつの宿に、最適な支援を</h2></div></div>
 <div class="reveal"><table class="plans-table"><thead><tr><th scope="col">プラン</th><th scope="col">内容</th><th scope="col">契約期間の目安</th></tr></thead><tbody><tr><th scope="row">レベニューマネジメント業務</th><td data-column="内容">市場分析・需要予測にもとづく価格最適化<br>販売チャネルの運用、定例報告</td><td data-column="契約期間の目安">6か月〜</td></tr><tr><th scope="row">販売サイト全般の運用代行</th><td data-column="内容">OTA・自社サイトのプラン登録、掲載内容の更新など</td><td data-column="契約期間の目安">スポット・継続</td></tr><tr><th scope="row">プロジェクト伴走</th><td data-column="内容">ブランドの再構築、レベニューマネジメント体制の構築<br>業務マニュアルの作成など</td><td data-column="契約期間の目安">3か月〜</td></tr><tr><th scope="row">社内研修</th><td data-column="内容">宿泊業をテーマにした社員研修</td><td data-column="契約期間の目安">半日〜</td></tr></tbody></table>
-<div class="price-block reveal" id="price"><p class="eyebrow">PRICE</p><h2>料金</h2><dl class="price-list">{"".join(f'<div><dt>{h}</dt><dd>{t}</dd></div>' for h, t in PRICES)}</dl><p class="price-note">ご相談・ヒアリングは無料で承ります。</p></div><div class="plans-consult"><a class="btn" href="/downloads/">サービス資料を見る</a><a class="btn solid" href="/contact/">まずは、お気軽にご相談ください。</a></div></div></div></section>
-<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div class="reveal"><p class="eyebrow">FAQ</p><h2 id="faq-title">よくあるご質問</h2></div>
-<div class="reveal"><div class="faq-list">{"".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)}</div><div class="faq-more"><a class="btn" href="/works/">支援実績を見る</a></div></div></div></section>
+<div class="price-block reveal" id="price"><p class="eyebrow">PRICE</p><h2>料金</h2><dl class="price-list">{"".join(f'<div><dt>{h}</dt><dd>{t}</dd></div>' for h, t in PRICES)}</dl><p class="price-note">ご相談・ヒアリングは無料で承ります。</p></div><div class="plans-consult"><a class="btn" href="/downloads/">サービス資料を見る</a><a class="btn solid" href="/contact/">まずは、お気軽にご相談ください。</a></div>
+<div class="svc-more reveal"><a class="btn" href="/faq/">よくあるご質問</a><a class="btn" href="/works/">支援実績を見る</a></div></div></div></section>
 {CTA_BAND}'''
 service_html = page('/service/', 'ホテル・旅館のレベニューマネジメント・OTA運用代行｜大阪・株式会社SUSTELLA',
                     '大阪市北区の株式会社SUSTELLAは、ホテル・旅館のレベニューマネジメント、OTA運用代行、ブランディング、人材育成を行う会社です。大手ホテルの業務代行から、小規模旅館の伴走・自走支援まで全国対応。相談無料。', service, current='service')
@@ -208,6 +207,13 @@ contact = f'''{page_hero("page-contact", "CONTACT", "お問い合わせ")}
 <div class="contact-panel" style="margin-top:40px"><p class="label">E-MAIL</p><a class="email" href="mailto:partner@sustella-jp.com">partner@sustella-jp.com</a><a class="btn solid ext" href="{MAILTO}">メールで相談する</a>
 <small>メールアプリが開きます。施設名・お名前・ご相談内容をお知らせください。<br>料金は、宿の規模やご支援の範囲に応じて個別にお見積もりいたします。</small><hr><p class="label">TEL</p><a class="tel" href="tel:0676688645">06-7668-8645</a></div></div></div></section>'''
 contact_html = page('/contact/', 'お問い合わせ｜株式会社SUSTELLA', 'ご相談・ヒアリングは無料で承ります。お宿様の現状や課題をお伺いし、SUSTELLAがお手伝いできることをご案内します。', contact, current='contact')
+
+# ---------- FAQ ----------
+faq = f'''{page_hero("page-service", "FAQ", "よくあるご質問")}
+<section class="faq-page"><div class="wrap works-wrap"><div class="faq-list reveal">{"".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)}</div>
+<div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a><a class="btn" href="/works/">支援実績を見る</a></div></div></section>
+{CTA_BAND}'''
+faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式会社SUSTELLAへのよくあるご質問。対応エリア、部屋数の少ない旅館への支援、OTAの更新作業のみのご依頼、レベニューマネジメントについてお答えします。', faq, current='service')
 
 # ---------- Works ----------
 # 実績を足すときは、WORKS に同じ形の dict を1件追加する。
@@ -251,7 +257,7 @@ downloads = f'''{page_hero("page-downloads", "DOWNLOADS", "サービス資料の
 <div class="downloads-contact reveal"><p>サービスに関するご質問・ご相談もお気軽にお問い合わせください。</p><a class="btn" href="/contact/">お問い合わせ</a></div></div></section>'''
 downloads_html = page('/downloads/', 'サービス資料のご案内｜株式会社SUSTELLA', '宿泊施設向けWEB販売サポート mini・WEB販売サポートのご案内を閲覧・ダウンロードできます。', downloads, current='service')
 
-out = {'index.html': home_html, 'service/index.html': service_html, 'about/index.html': about_html, 'company/index.html': company_html, 'contact/index.html': contact_html, 'downloads/index.html': downloads_html, 'works/index.html': works_html}
+out = {'index.html': home_html, 'service/index.html': service_html, 'about/index.html': about_html, 'company/index.html': company_html, 'contact/index.html': contact_html, 'downloads/index.html': downloads_html, 'works/index.html': works_html, 'faq/index.html': faq_html}
 for rel, text in out.items():
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)

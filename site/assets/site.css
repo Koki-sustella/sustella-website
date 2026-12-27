@@ -403,13 +403,14 @@ section{padding:128px 0}
 .price-list dd{margin:0}
 .price-note{margin-top:22px;font-size:14px}
 
-/* Service: FAQ */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+/* Service: links to FAQ / works */
+.svc-more{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+
+/* FAQ page */
 .faq-list{border-top:1px solid var(--line)}
 .faq-item{padding:24px 0;border-bottom:1px solid var(--line)}
 .faq-item h3{font-size:16px;font-weight:500;line-height:1.8;color:var(--navy)}
 .faq-item p{margin-top:8px;font-size:14px;line-height:1.9}
-.faq-more{margin-top:40px}
 
 /* Works */
 .works-wrap{max-width:880px}
@@ -438,7 +439,8 @@ section{padding:128px 0}
  .support-styles + .services-detail .service-detail:first-of-type{padding-top:56px}
  .price-block{margin-top:64px}
  .price-list div{grid-template-columns:1fr;gap:4px;padding:18px 0}
- .faq-grid{grid-template-columns:1fr;gap:40px}
+ .svc-more{margin-top:40px;padding-top:32px}
+ .svc-more .btn{width:100%;justify-content:center}
  .works-lead{margin-bottom:48px}
  .work h3{margin-top:44px;font-size:17px}
  .work-voice{padding-left:20px}
