@@ -237,7 +237,7 @@ works_html_items = ''.join(
 works = f'''{page_hero("page-works", "WORKS", "支援実績")}
 <section class="works"><div class="wrap works-wrap"><p class="works-lead reveal">SUSTELLAがお手伝いしている宿と、その取り組みをご紹介します。</p>
 {works_html_items}
-<div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a><a class="btn solid" href="/contact/">お問い合わせ</a></div></div></section>
+<div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a></div></div></section>
 {CTA_BAND}'''
 works_html = page('/works/', '支援実績｜株式会社SUSTELLA', '株式会社SUSTELLAの支援実績。京都府与謝野町の料理旅館 井筒屋様での、現状の見直しから料金設定、OTA運用まで、伴走しながら自走を支援する取り組みをご紹介します。', works, current='works')
 
