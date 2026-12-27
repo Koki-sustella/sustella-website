@@ -245,11 +245,12 @@ works_html_items = ''.join(
     f'<h3>取り組んだこと</h3><p>{w["approach"]}</p><ul class="service-scope work-scope">{"".join(f"<li>{STAR}<span><strong>{h}</strong>：{t}</span></li>" for h, t in w["actions"])}</ul>'
     f'<h3>お客様の声</h3><blockquote class="work-voice"><p>{w["voice"]}</p><cite>{w["voice_by"]}</cite></blockquote></article>'
     for w in WORKS)
-# 準備中の枠の数。実績を1件足したら1つ減らす（0で非表示）。
-PENDING_WORKS = 2
+# 準備中の枠。宿の業態・地域が決まっている枠は名前を、未定の枠は None を入れる。
+# 実績を1件足したら、対応する枠を消す（空にすると非表示）。
+PENDING_WORKS = ['ホテル（宮崎県宮崎市）', None]
 pending_html = ('<div class="works-pending reveal">' + ''.join(
-    '<div class="work-pending"><p class="eyebrow">COMING SOON</p><p class="work-pending-title">事例を準備中です</p>'
-    '<p>掲載の準備が整いしだい、順次ご紹介します。</p></div>' for _ in range(PENDING_WORKS)) + '</div>') if PENDING_WORKS else ''
+    f'<div class="work-pending"><p class="eyebrow">COMING SOON</p><p class="work-pending-title">{name or "事例を準備中です"}</p>'
+    f'<p>{"事例を準備中です。" if name else ""}掲載の準備が整いしだい、順次ご紹介します。</p></div>' for name in PENDING_WORKS) + '</div>') if PENDING_WORKS else ''
 works = f'''{page_hero("page-works", "WORKS", "支援実績")}
 <section class="works"><div class="wrap works-wrap"><p class="works-lead reveal">SUSTELLAがお手伝いしている宿と、その取り組みをご紹介します。</p>
 {works_html_items}
