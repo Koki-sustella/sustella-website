@@ -162,9 +162,15 @@ compare_html = ('<table class="compare-table"><thead><tr><td></td><th scope="col
                 + ''.join(f'<tr><th scope="row">{h}</th><td data-column="業務代行">{a}</td><td data-column="伴走・自走支援">{b}</td></tr>' for h, a, b in COMPARE_ROWS) + '</tbody></table>')
 PRICES = [('業務代行', '月額約10万円〜（税別）。部屋数、利用中のOTAの数、代行する範囲に応じてお見積もりします。'),
           ('伴走・自走支援', '宿の規模と現状をうかがったうえで、個別にご案内します。')]
-FAQ = [('大阪以外の宿でも依頼できますか？', 'はい、全国の宿に対応しています。普段はオンラインで進め、必要に応じて現地にうかがいます。'),
+FAQ = [('相談はどのように進みますか？', 'オンライン（30分ほど）で、無料でご相談いただけます。メール・お電話でも承ります。'),
+       ('大阪以外の宿でも依頼できますか？', 'はい、全国の宿に対応しています。普段はオンラインで進め、必要に応じて現地にうかがいます。'),
        ('部屋数の少ない旅館でも依頼できますか？', 'はい、小規模な旅館やホテルも支援しています。レベニューマネジメントが初めての宿でも、現状の見直しから一緒に進めます。'),
-       ('OTAの更新作業だけを頼めますか？', 'はい、自社でレベニューマネジメントを行っている宿には、更新作業だけの代行も承っています。スポットと継続のどちらもご相談いただけます。')]
+       ('どの予約サイトに対応していますか？', '国内・海外のOTAと自社予約サイトに対応しています。'),
+       ('今使っているサイトコントローラーのままで依頼できますか？', 'はい、現在ご利用中のサイトコントローラーに対応しています。新規導入や入れ替えのご相談も承ります。'),
+       ('OTAの更新作業だけを頼めますか？', 'はい、自社でレベニューマネジメントを行っている宿には、更新作業だけの代行も承っています。スポットと継続のどちらもご相談いただけます。'),
+       ('短い期間だけ頼めますか？', 'はい、1か月の短期集中型「WEB販売サポート mini」をご用意しています。長期契約は不要で、ご希望により2か月も承ります。'),
+       ('契約の際は、どんな手続きがありますか？', '業務委託契約と秘密保持契約（NDA）を締結します。'),
+       ('予約サイトのログイン情報は、どう管理されますか？', '専用ツールで暗号化して管理しています。')]
 service = f'''{page_hero("page-service", "SERVICES", "サービス内容")}
 <section class="support-styles" id="support-styles" aria-labelledby="styles-title"><div class="wrap"><p class="svc-lead reveal">株式会社SUSTELLAは、大阪市北区を拠点に、全国のホテル・旅館を支援しています。宿の体制に合わせて、日々の業務の代行と、伴走しながら自走を支援するコンサルティングを行います。</p>
 <div class="section-head reveal"><div><p class="eyebrow">SUPPORT STYLES</p><h2 id="styles-title">宿に合わせた2つの支援</h2></div></div>
@@ -212,7 +218,7 @@ faq = f'''{page_hero("page-service", "FAQ", "よくあるご質問")}
 <section class="faq-page"><div class="wrap works-wrap"><div class="faq-list reveal">{"".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)}</div>
 <div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a><a class="btn" href="/works/">支援実績を見る</a></div></div></section>
 {CTA_BAND}'''
-faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式会社SUSTELLAへのよくあるご質問。対応エリア、部屋数の少ない旅館への支援、OTAの更新作業のみのご依頼についてお答えします。', faq, current='service')
+faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式会社SUSTELLAへのよくあるご質問。ご相談の進め方、対応エリア、対応している予約サイトやサイトコントローラー、短期のご依頼、契約の手続き、ログイン情報の管理についてお答えします。', faq, current='service')
 
 # ---------- Works ----------
 # 実績を足すときは、WORKS に同じ形の dict を1件追加する。
