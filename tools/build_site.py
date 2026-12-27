@@ -245,9 +245,15 @@ works_html_items = ''.join(
     f'<h3>取り組んだこと</h3><p>{w["approach"]}</p><ul class="service-scope work-scope">{"".join(f"<li>{STAR}<span><strong>{h}</strong>：{t}</span></li>" for h, t in w["actions"])}</ul>'
     f'<h3>お客様の声</h3><blockquote class="work-voice"><p>{w["voice"]}</p><cite>{w["voice_by"]}</cite></blockquote></article>'
     for w in WORKS)
+# 準備中の枠の数。実績を1件足したら1つ減らす（0で非表示）。
+PENDING_WORKS = 2
+pending_html = ('<div class="works-pending reveal">' + ''.join(
+    '<div class="work-pending"><p class="eyebrow">COMING SOON</p><p class="work-pending-title">事例を準備中です</p>'
+    '<p>掲載の準備が整いしだい、順次ご紹介します。</p></div>' for _ in range(PENDING_WORKS)) + '</div>') if PENDING_WORKS else ''
 works = f'''{page_hero("page-works", "WORKS", "支援実績")}
 <section class="works"><div class="wrap works-wrap"><p class="works-lead reveal">SUSTELLAがお手伝いしている宿と、その取り組みをご紹介します。</p>
 {works_html_items}
+{pending_html}
 <div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a></div></div></section>
 {CTA_BAND}'''
 works_html = page('/works/', '支援実績｜株式会社SUSTELLA', '株式会社SUSTELLAの支援実績。京都府与謝野町の料理旅館 井筒屋様での、現状の見直しから料金設定、OTA運用まで、伴走しながら自走を支援する取り組みをご紹介します。', works, current='works')
