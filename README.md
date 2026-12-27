@@ -4,7 +4,7 @@ SUSTELLA公式ホームページ
 ## 構成
 
 - `site/`：Cloudflareに公開するHP、PDF、フォント、アクセス解析の案内
-  - ページ：トップ（`index.html`）、`service/`、`about/`、`company/`、`contact/`（各フォルダの `index.html`）
+  - ページ：トップ（`index.html`）、`service/`、`about/`（SUSTELLAについて）、`company/`、`contact/`（各フォルダの `index.html`）
   - `site/assets/site.css`・`site/assets/site.js`：全ページ共通のデザインとメニュー
   - `site/assets/photos/`：宣材写真（WebP＋JPEG、位置情報などのメタデータは削除済み）
 - `site/data/note.json`：noteの最新3記事まで（現在は2記事）
