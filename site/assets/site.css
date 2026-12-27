@@ -152,8 +152,8 @@ section{padding:128px 0}
 /* CTA band */
 .cta-band{position:relative;padding:160px 0;color:var(--ivory);text-align:center;overflow:hidden;background:var(--navy)}
 .cta-band picture,.cta-band picture img{position:absolute;inset:0;width:100%;height:100%}
-.cta-band picture img{object-fit:cover;object-position:50% 50%}
-.cta-band:after{content:'';position:absolute;inset:0;background:rgba(13,27,42,.64)}
+.cta-band picture img{object-fit:cover;object-position:50% 100%}
+.cta-band:after{content:'';position:absolute;inset:0;background:rgba(13,27,42,.58)}
 .cta-band .wrap{position:relative;z-index:1}
 .cta-band h2{color:var(--ivory)}
 .cta-band p{margin-top:18px;color:#E3DACD}
