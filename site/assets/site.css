@@ -151,7 +151,7 @@ section{padding:128px 0}
 .note-card-action{font-size:12px;letter-spacing:.1em;color:var(--gold)}
 
 /* CTA band */
-.cta-band{position:relative;padding:160px 0;color:var(--ivory);text-align:center;overflow:hidden;background:var(--navy)}
+.cta-band{position:relative;padding:88px 0;color:var(--ivory);text-align:center;overflow:hidden;background:var(--navy)}
 .cta-band picture,.cta-band picture img{position:absolute;inset:0;width:100%;height:100%}
 .cta-band picture img{object-fit:cover;object-position:50% 50%}
 .cta-band:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,42,.3),rgba(13,27,42,.46))}
@@ -159,7 +159,7 @@ section{padding:128px 0}
 .cta-band .wrap{position:relative;z-index:1}
 .cta-band h2{color:var(--ivory)}
 .cta-band p{margin-top:18px;color:#E3DACD}
-.cta-band .btn{margin-top:40px}
+.cta-band .btn{margin-top:32px}
 
 /* Page hero (sub pages) */
 .page-hero{position:relative;margin-top:var(--header-h);height:clamp(300px,38vw,460px);padding:0;display:flex;align-items:flex-end;color:var(--ivory);overflow:hidden;background:var(--navy)}
@@ -304,7 +304,7 @@ section{padding:128px 0}
  .flow li:before{top:6px;left:-4px}
  .flow .num{margin-bottom:6px}
  .note-grid,.note-grid[data-count="1"],.note-grid[data-count="2"]{grid-template-columns:1fr;gap:40px}
- .cta-band{padding:104px 0}
+ .cta-band{padding:64px 0}
  .page-hero{height:240px}
  .page-hero .wrap{padding-bottom:36px}
  .service-detail{padding:56px 0}
