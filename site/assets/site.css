@@ -365,9 +365,7 @@ section{padding:128px 0}
  .btn{width:100%;max-width:360px;justify-content:center;background:var(--navy);border-color:var(--navy);color:var(--ivory);font-weight:500}
  .btn.on-dark{background:var(--gold);border-color:var(--gold);color:var(--navy)}
  .btn.on-dark:after{color:var(--navy)}
- .hero .btn.on-dark{width:auto;max-width:none;background:transparent;border-color:var(--gold);color:var(--ivory);font-weight:400}
- .hero .btn.on-dark:after{color:var(--gold)}
  .cta-band .btn{margin-left:auto;margin-right:auto}
- .material-buttons .btn.dl{background:#fff;border-color:var(--gold);color:var(--navy)}
+ .material-buttons .btn.dl{background:#fff;border-color:var(--navy);color:var(--navy)}
  .material-buttons .btn.dl:after{color:var(--gold)}
 }
