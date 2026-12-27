@@ -14,7 +14,7 @@ DESC = 'SUSTELLAは、宿泊・サービス業を専門とした伴走、自走�
 MAILTO = 'mailto:partner@sustella-jp.com?subject=SUSTELLA%E3%80%80%E3%81%94%E7%9B%B8%E8%AB%87'
 PDF = '株式会社SUSTELLA 会社案内_202610.pdf'
 
-NAV = [('/', 'TOP', 'home'), ('/service/', 'サービス内容', 'service'), ('/about/', 'SUSTELLAについて', 'about'), ('/#process', '支援の流れ', None),
+NAV = [('/', 'TOP', 'home'), ('/service/', 'サービス内容', 'service'), ('/works/', '支援実績', 'works'), ('/about/', 'SUSTELLAについて', 'about'), ('/#process', '支援の流れ', None),
        ('/#articles', '記事・コラム', None), ('/company/', '会社概要', 'company')]
 
 
@@ -41,7 +41,7 @@ def header(current, overlay=False):
 
 
 FOOTER = f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/" aria-label="SUSTELLA トップ"><span class="wordmark">SUSTELLA{WSTAR}</span><small>REVENUE &amp; BRAND CONSULTING</small></a><p class="footer-name">株式会社SUSTELLA</p><p class="footer-address">〒530-0017　大阪府大阪市北区角田町8-1<br>大阪梅田ツインタワーズ・ノース19階</p></div>
-<nav class="footer-nav" aria-label="フッターナビゲーション"><a href="/">TOP</a><a href="/#articles">記事・コラム</a><a href="/service/">サービス内容</a><a href="/company/">会社概要</a><a href="/about/">SUSTELLAについて</a><a href="/contact/">お問い合わせ</a><a href="/#process">支援の流れ</a></nav></div>
+<nav class="footer-nav" aria-label="フッターナビゲーション"><a href="/">TOP</a><a href="/#process">支援の流れ</a><a href="/service/">サービス内容</a><a href="/#articles">記事・コラム</a><a href="/works/">支援実績</a><a href="/company/">会社概要</a><a href="/about/">SUSTELLAについて</a><a href="/contact/">お問い合わせ</a></nav></div>
 <div class="footer-bottom"><div class="footer-credit"><small>Photo by Nami Kitamura</small><small>&copy; SUSTELLA Inc.</small></div><a href="/analytics-info.html">アクセス解析について</a></div></div></footer>'''
 
 CTA_BAND = f'''<section class="cta-band" id="contact" aria-labelledby="cta-title">{pic("cta", "", 1920, 1080)}<div class="wrap reveal"><p class="eyebrow">CONTACT</p><h2 id="cta-title">宿のこれからを<br>一緒に考えませんか。</h2><p>ご相談・ヒアリングは無料で承ります。</p><a class="btn on-dark" href="/contact/">お問い合わせ</a></div></section>'''
@@ -129,7 +129,8 @@ home = f'''<section class="hero" aria-label="メインビジュアル">
 <p class="concerns-response reveal"><span>その課題に、</span><br class="sp"><span><span class="response-brand">SUSTELLA</span>が向き合います。</span></p></div></section>
 
 <section class="services" id="services"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">SERVICES</p><h2>主な事業内容</h2></div><a class="btn" href="/service/">サービスの詳細</a></div>
-<div class="service-cards">{"".join(f'<a class="service-card reveal" href="/service/#{k}"><div class="photo">{pic("svc-" + k, alt, 1200, 900)}</div><span class="en">{en}</span><h3>{ja}</h3><p>{b}</p></a>' for k, en, ja, b, _, alt in SERVICES)}</div></div></section>
+<div class="service-cards">{"".join(f'<a class="service-card reveal" href="/service/#{k}"><div class="photo">{pic("svc-" + k, alt, 1200, 900)}</div><span class="en">{en}</span><h3>{ja}</h3><p>{b}</p></a>' for k, en, ja, b, _, alt in SERVICES)}</div>
+<div class="services-area reveal"><p>大阪を拠点に、全国の宿を支援しています。</p><a class="btn" href="/works/">支援実績を見る</a></div></div></section>
 
 <section class="team" id="strengths"><div class="wrap team-grid"><figure class="team-photo reveal">{pic("team", "デスクでノートパソコンに向かう代表取締役 村越 加苗", 1400, 1050)}</figure>
 <div class="reveal"><p class="eyebrow">TEAM</p><h2>{TEAM_H2}</h2><p class="team-intro">{TEAM_INTRO}</p>{strength_html}
@@ -151,14 +152,33 @@ home_html = page('/', '株式会社SUSTELLA｜宿泊・サービス業の収益�
 svc_rows = ''.join(
     f'<article class="service-detail reveal" id="{k}"><div class="photo">{pic("svc-" + k, alt, 1200, 900)}</div><div><span class="en">{en}</span><h2>{ja}</h2><p class="service-benefit">{b}</p>'
     f'<ul class="service-scope">{"".join(f"<li>{STAR}{s}</li>" for s in scope)}</ul></div></article>' for k, en, ja, b, scope, alt in SERVICES)
+COMPARE_ROWS = [
+    ('こんな宿に', '自社でレベニューマネジメントを行っている宿（大手ホテルなど）', 'レベニューマネジメントをこれから始める宿（小規模ホテル・旅館など）'),
+    ('お悩み', '方針はあるが、作業の手が足りない', '何から見直せばよいか分からない'),
+    ('支援内容', 'OTAの更新やサイトコントローラーの操作など、日々の運用作業を代行', '現状の見直しから、料金設定、OTAの運用、改善まで、伴走しながら自走を支援'),
+    ('料金', '月額約10万円〜（税別）', '宿の状況をうかがい、個別にご案内'),
+]
+compare_html = ('<table class="compare-table"><thead><tr><td></td><th scope="col">業務代行</th><th scope="col">伴走・自走支援</th></tr></thead><tbody>'
+                + ''.join(f'<tr><th scope="row">{h}</th><td data-column="業務代行">{a}</td><td data-column="伴走・自走支援">{b}</td></tr>' for h, a, b in COMPARE_ROWS) + '</tbody></table>')
+PRICES = [('業務代行', '月額約10万円〜（税別）。部屋数、利用中のOTAの数、代行する範囲に応じてお見積もりします。'),
+          ('伴走・自走支援', '宿の規模と現状をうかがったうえで、個別にご案内します。')]
+FAQ = [('大阪以外の宿でも依頼できますか？', 'はい、全国の宿に対応しています。普段はオンラインで進め、必要に応じて現地にうかがいます。'),
+       ('部屋数の少ない旅館でも依頼できますか？', 'はい、小規模な旅館やホテルも支援しています。レベニューマネジメントが初めての宿でも、現状の見直しから一緒に進めます。'),
+       ('OTAの更新作業だけを頼めますか？', 'はい、自社でレベニューマネジメントを行っている宿には、更新作業だけの代行も承っています。スポットと継続のどちらもご相談いただけます。'),
+       ('レベニューマネジメントとは何ですか？', '需要に合わせて価格と販売先を調整し、宿の収益を高める取り組みです。混む日と空く日で料金を変えるのも、その一つです。')]
 service = f'''{page_hero("page-service", "SERVICES", "サービス内容")}
+<section class="support-styles" id="support-styles" aria-labelledby="styles-title"><div class="wrap"><p class="svc-lead reveal">株式会社SUSTELLAは、大阪市北区を拠点に、全国のホテル・旅館を支援しています。宿の体制に合わせて、日々の業務の代行と、伴走しながら自走を支援するコンサルティングを行います。</p>
+<div class="section-head reveal"><div><p class="eyebrow">SUPPORT STYLES</p><h2 id="styles-title">宿に合わせた2つの支援</h2></div></div>
+<div class="reveal">{compare_html}<p class="compare-note">どちらが合うか分からない場合も、ご相談ください。ヒアリングは無料で承ります。</p></div></div></section>
 <section class="services-detail"><div class="wrap">{svc_rows}</div></section>
 <section class="plans" id="plans" aria-labelledby="plans-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">SOLUTIONS</p><h2 id="plans-title">一つひとつの宿に、最適な支援を</h2></div></div>
 <div class="reveal"><table class="plans-table"><thead><tr><th scope="col">プラン</th><th scope="col">内容</th><th scope="col">契約期間の目安</th></tr></thead><tbody><tr><th scope="row">レベニューマネジメント業務</th><td data-column="内容">市場分析・需要予測にもとづく価格最適化<br>販売チャネルの運用、定例報告</td><td data-column="契約期間の目安">6か月〜</td></tr><tr><th scope="row">販売サイト全般の運用代行</th><td data-column="内容">OTA・自社サイトのプラン登録、掲載内容の更新など</td><td data-column="契約期間の目安">スポット・継続</td></tr><tr><th scope="row">プロジェクト伴走</th><td data-column="内容">ブランドの再構築、レベニューマネジメント体制の構築<br>業務マニュアルの作成など</td><td data-column="契約期間の目安">3か月〜</td></tr><tr><th scope="row">社内研修</th><td data-column="内容">宿泊業をテーマにした社員研修</td><td data-column="契約期間の目安">半日〜</td></tr></tbody></table>
-<p class="plans-note">※ 料金は、宿の規模やご支援の範囲に応じて個別にお見積もりいたします。</p><div class="plans-consult"><a class="btn" href="/downloads/">サービス資料を見る</a><a class="btn solid" href="/contact/">まずは、お気軽にご相談ください。</a></div></div></div></section>
+<div class="price-block reveal" id="price"><p class="eyebrow">PRICE</p><h2>料金</h2><dl class="price-list">{"".join(f'<div><dt>{h}</dt><dd>{t}</dd></div>' for h, t in PRICES)}</dl><p class="price-note">ご相談・ヒアリングは無料で承ります。</p></div><div class="plans-consult"><a class="btn" href="/downloads/">サービス資料を見る</a><a class="btn solid" href="/contact/">まずは、お気軽にご相談ください。</a></div></div></div></section>
+<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div class="reveal"><p class="eyebrow">FAQ</p><h2 id="faq-title">よくあるご質問</h2></div>
+<div class="reveal"><div class="faq-list">{"".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)}</div><div class="faq-more"><a class="btn" href="/works/">支援実績を見る</a></div></div></div></section>
 {CTA_BAND}'''
-service_html = page('/service/', 'サービス内容｜株式会社SUSTELLA',
-                    'レベニューマネジメント、ブランディング、人材育成・仕組みづくり。SUSTELLAの事業内容と支援プランをご紹介します。', service, current='service')
+service_html = page('/service/', 'ホテル・旅館のレベニューマネジメント・OTA運用代行｜大阪・株式会社SUSTELLA',
+                    '大阪市北区の株式会社SUSTELLAは、ホテル・旅館のレベニューマネジメント、OTA運用代行、ブランディング、人材育成を行う会社です。大手ホテルの業務代行から、小規模旅館の伴走・自走支援まで全国対応。相談無料。', service, current='service')
 
 # ---------- About ----------
 about = f'''{page_hero("page-about", "ABOUT US", "SUSTELLAについて")}
@@ -176,7 +196,7 @@ about_html = page('/about/', 'SUSTELLAについて｜株式会社SUSTELLA',
 # ---------- Company ----------
 company = f'''{page_hero("page-company", "COMPANY PROFILE", "会社概要", sp="page-company-sp")}
 <section class="company-profile" id="company"><div class="wrap company-solo">
-<dl class="company-facts reveal"><div><dt>社名</dt><dd>株式会社SUSTELLA</dd></div><div><dt>設立</dt><dd>2026年10月1日</dd></div><div><dt>所在地</dt><dd>〒530-0017<br>大阪府大阪市北区角田町8-1<br>大阪梅田ツインタワーズ・ノース19階</dd></div><div><dt>代表者</dt><dd>代表取締役　村越 加苗</dd></div><div><dt>適格請求書発行事業者<br>登録番号</dt><dd>T9120001289488</dd></div><div><dt>事業内容</dt><dd>宿泊業・サービス業を対象としたレベニューマネジメントおよびブランディングのコンサルティング</dd></div><div><dt>お問い合わせ</dt><dd><a href="mailto:partner@sustella-jp.com">partner@sustella-jp.com</a><br><a href="tel:0676688645">06-7668-8645</a></dd></div></dl>
+<dl class="company-facts reveal"><div><dt>社名</dt><dd>株式会社SUSTELLA</dd></div><div><dt>設立</dt><dd>2026年10月1日</dd></div><div><dt>所在地</dt><dd>〒530-0017<br>大阪府大阪市北区角田町8-1<br>大阪梅田ツインタワーズ・ノース19階</dd></div><div><dt>代表者</dt><dd>代表取締役　村越 加苗</dd></div><div><dt>適格請求書発行事業者<br>登録番号</dt><dd>T9120001289488</dd></div><div><dt>事業内容</dt><dd>宿泊業・サービス業を対象としたレベニューマネジメントおよびブランディングのコンサルティング、OTA運用代行、人材育成</dd></div><div><dt>対応エリア</dt><dd>大阪を拠点に全国</dd></div><div><dt>お問い合わせ</dt><dd><a href="mailto:partner@sustella-jp.com">partner@sustella-jp.com</a><br><a href="tel:0676688645">06-7668-8645</a></dd></div></dl>
 <a class="profile-download reveal" aria-label="会社案内PDFをダウンロード" href="/{PDF}" download="{PDF}"><span><strong>COMPANY PROFILE</strong><small>会社案内 ／ PDF ／ 1.9 MB</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></a></div></section>
 {CTA_BAND}'''
 company_html = page('/company/', '会社概要｜株式会社SUSTELLA', '株式会社SUSTELLAの会社概要。大阪梅田を拠点に、宿泊業・サービス業を対象としたレベニューマネジメントおよびブランディングのコンサルティングを行っています。', company, current='company')
@@ -188,6 +208,32 @@ contact = f'''{page_hero("page-contact", "CONTACT", "お問い合わせ")}
 <div class="contact-panel" style="margin-top:40px"><p class="label">E-MAIL</p><a class="email" href="mailto:partner@sustella-jp.com">partner@sustella-jp.com</a><a class="btn solid ext" href="{MAILTO}">メールで相談する</a>
 <small>メールアプリが開きます。施設名・お名前・ご相談内容をお知らせください。<br>料金は、宿の規模やご支援の範囲に応じて個別にお見積もりいたします。</small><hr><p class="label">TEL</p><a class="tel" href="tel:0676688645">06-7668-8645</a></div></div></div></section>'''
 contact_html = page('/contact/', 'お問い合わせ｜株式会社SUSTELLA', 'ご相談・ヒアリングは無料で承ります。お宿様の現状や課題をお伺いし、SUSTELLAがお手伝いできることをご案内します。', contact, current='contact')
+
+# ---------- Works ----------
+# 実績を足すときは、WORKS に同じ形の dict を1件追加する。
+WORKS = [
+    {'id': 'izutsuya', 'name': '料理旅館 井筒屋様',
+     'facts': [('所在地', '京都府与謝野町'), ('業態', '料理旅館'), ('支援開始', '2026年11月'), ('支援内容', '伴走・自走支援（現状の見直し、料金設定、OTAの運用、公式サイトの修正）')],
+     'background': '宿の仕事に追われ、新しい予約サイトの登録まで手が回らない状況でした。宿泊料金の決め方にも悩まれていました。',
+     'approach': '支援を始める前に現地を訪ね、実際に宿泊して、宿の様子や女将の考えをうかがいました。',
+     'actions': [('OTA', '予約サイトの登録と、プラン・掲載内容の更新を代行'), ('料金', '宿泊料金を見直し、設定まで担当'), ('公式サイト', '掲載内容を見直し、修正を代行'),
+                 ('予約の共有', 'その週の予約をLINEへ自動で届ける仕組みを作成'), ('報告', '実施した内容を、毎月同じ形式のレポートで共有')],
+     'voice': 'これまでやることが多すぎて、他のサイトの登録まで手が回らなかったので、本当に助かっています！これまでできなかったSNSの広告手法を色々試す時間ができて、毎日とても楽しいです。しかも毎回とても迅速に対応してくださり、ありがとうございます！',
+     'voice_by': '料理旅館 井筒屋　鈴木様'},
+]
+works_html_items = ''.join(
+    f'<article class="work reveal" id="{w["id"]}"><h2>{w["name"]}</h2>'
+    f'<dl class="company-facts work-facts">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in w["facts"])}</dl>'
+    f'<h3>ご相談の背景</h3><p>{w["background"]}</p>'
+    f'<h3>取り組んだこと</h3><p>{w["approach"]}</p><ul class="service-scope work-scope">{"".join(f"<li>{STAR}<span><strong>{h}</strong>：{t}</span></li>" for h, t in w["actions"])}</ul>'
+    f'<h3>お客様の声</h3><blockquote class="work-voice"><p>{w["voice"]}</p><cite>{w["voice_by"]}</cite></blockquote></article>'
+    for w in WORKS)
+works = f'''{page_hero("page-works", "WORKS", "支援実績")}
+<section class="works"><div class="wrap works-wrap"><p class="works-lead reveal">SUSTELLAがお手伝いしている宿と、その取り組みをご紹介します。</p>
+{works_html_items}
+<div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a><a class="btn solid" href="/contact/">お問い合わせ</a></div></div></section>
+{CTA_BAND}'''
+works_html = page('/works/', '支援実績｜株式会社SUSTELLA', '株式会社SUSTELLAの支援実績。京都府与謝野町の料理旅館 井筒屋様での、現状の見直しから料金設定、OTA運用まで、伴走しながら自走を支援する取り組みをご紹介します。', works, current='works')
 
 # ---------- Downloads ----------
 MATERIALS = [
@@ -205,7 +251,7 @@ downloads = f'''{page_hero("page-downloads", "DOWNLOADS", "サービス資料の
 <div class="downloads-contact reveal"><p>サービスに関するご質問・ご相談もお気軽にお問い合わせください。</p><a class="btn" href="/contact/">お問い合わせ</a></div></div></section>'''
 downloads_html = page('/downloads/', 'サービス資料のご案内｜株式会社SUSTELLA', '宿泊施設向けWEB販売サポート mini・WEB販売サポートのご案内を閲覧・ダウンロードできます。', downloads, current='service')
 
-out = {'index.html': home_html, 'service/index.html': service_html, 'about/index.html': about_html, 'company/index.html': company_html, 'contact/index.html': contact_html, 'downloads/index.html': downloads_html}
+out = {'index.html': home_html, 'service/index.html': service_html, 'about/index.html': about_html, 'company/index.html': company_html, 'contact/index.html': contact_html, 'downloads/index.html': downloads_html, 'works/index.html': works_html}
 for rel, text in out.items():
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)

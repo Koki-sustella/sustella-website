@@ -372,3 +372,75 @@ section{padding:128px 0}
 @media (max-width:760px){.company-solo .profile-download{margin-top:40px;max-width:none}}
 .sp-br{display:none}
 @media (max-width:760px){.sp-br{display:inline}}
+
+/* Nav: keep one line with 支援実績 added */
+@media (min-width:961px) and (max-width:1040px){.site-nav{gap:14px}}
+@media (min-width:1081px) and (max-width:1160px){.site-nav{gap:20px}}
+
+/* Top: service area note */
+.services-area{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.services-area p{font-size:15px;color:var(--navy)}
+
+/* Service: lead + two support styles */
+.support-styles{padding-bottom:0}
+.svc-lead{max-width:760px;margin-bottom:88px;font-size:16px;line-height:2.1}
+.compare-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.compare-table th,.compare-table td{padding:24px 28px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.9}
+.compare-table thead th{background:var(--navy);color:var(--ivory);font-weight:500;font-size:12px;letter-spacing:.16em;padding:16px 28px}
+.compare-table thead td{border-bottom:0;padding:0}
+.compare-table thead tr td:first-child,.compare-table tbody th{width:18%}
+.compare-table tbody th{font-weight:500;color:var(--navy)}
+.compare-note{margin-top:24px;font-size:14px}
+.support-styles + .services-detail{padding-top:96px}
+.support-styles + .services-detail .service-detail:first-of-type{border-top:1px solid var(--line);padding-top:72px}
+
+/* Service: price */
+.price-block{margin-top:96px}
+.price-block h2{margin-bottom:32px}
+.price-list{margin:0;border-top:1px solid var(--line)}
+.price-list div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.price-list dt{font-weight:500;color:var(--navy)}
+.price-list dd{margin:0}
+.price-note{margin-top:22px;font-size:14px}
+
+/* Service: FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{padding:24px 0;border-bottom:1px solid var(--line)}
+.faq-item h3{font-size:16px;font-weight:500;line-height:1.8;color:var(--navy)}
+.faq-item p{margin-top:8px;font-size:14px;line-height:1.9}
+.faq-more{margin-top:40px}
+
+/* Works */
+.works-wrap{max-width:880px}
+.works-lead{margin-bottom:72px}
+.work + .work{margin-top:96px;padding-top:96px;border-top:1px solid var(--line)}
+.work h2{margin-bottom:32px}
+.work h3{margin:56px 0 16px;font-size:19px;font-weight:500;color:var(--navy)}
+.work-scope{margin-top:20px}
+.work-scope li{align-items:baseline}
+.work-scope strong{font-weight:500;color:var(--navy)}
+.work-voice{margin:0;padding:4px 0 4px 28px;border-left:1px solid var(--gold)}
+.work-voice p{line-height:2.1}
+.work-voice cite{display:block;margin-top:16px;font-style:normal;font-size:13px;color:var(--muted)}
+.works-links{margin-top:88px}
+
+@media (max-width:760px){
+ .svc-lead{margin-bottom:56px;font-size:15px}
+ .compare-table thead{display:none}
+ .compare-table,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:auto!important}
+ .compare-table tr{padding:24px 0;border-bottom:1px solid var(--line)}
+ .compare-table tr:first-child{border-top:1px solid var(--line)}
+ .compare-table th,.compare-table td{padding:0;border:0}
+ .compare-table tbody th{font-size:16px;margin-bottom:4px}
+ .compare-table td:before{content:attr(data-column);display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-top:12px}
+ .support-styles + .services-detail{padding-top:64px}
+ .support-styles + .services-detail .service-detail:first-of-type{padding-top:56px}
+ .price-block{margin-top:64px}
+ .price-list div{grid-template-columns:1fr;gap:4px;padding:18px 0}
+ .faq-grid{grid-template-columns:1fr;gap:40px}
+ .works-lead{margin-bottom:48px}
+ .work h3{margin-top:44px;font-size:17px}
+ .work-voice{padding-left:20px}
+ .works-links{margin-top:64px}
+}
