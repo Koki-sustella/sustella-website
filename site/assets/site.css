@@ -162,11 +162,11 @@ section{padding:128px 0}
 .cta-band .btn{margin-top:32px}
 
 /* Page hero (sub pages) */
-.page-hero{position:relative;margin-top:var(--header-h);height:clamp(300px,38vw,460px);padding:0;display:flex;align-items:flex-end;color:var(--ivory);overflow:hidden;background:var(--navy)}
+.page-hero{position:relative;margin-top:var(--header-h);height:clamp(240px,26vw,340px);padding:0;display:flex;align-items:flex-end;color:var(--ivory);overflow:hidden;background:var(--navy)}
 .page-hero picture,.page-hero picture img{position:absolute;inset:0;width:100%;height:100%}
 .page-hero picture img{object-fit:cover}
 .page-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,27,42,.78),rgba(13,27,42,.2) 70%)}
-.page-hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:56px}
+.page-hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:44px}
 .page-hero h1{font-size:clamp(28px,3vw,40px);letter-spacing:.12em;line-height:1.5}
 .breadcrumb{display:flex;gap:10px;font-size:11px;letter-spacing:.14em;color:#D9D0C3;margin-top:14px}
 .breadcrumb a:hover{color:var(--gold)}
@@ -305,8 +305,8 @@ section{padding:128px 0}
  .flow .num{margin-bottom:6px}
  .note-grid,.note-grid[data-count="1"],.note-grid[data-count="2"]{grid-template-columns:1fr;gap:40px}
  .cta-band{padding:64px 0}
- .page-hero{height:240px}
- .page-hero .wrap{padding-bottom:36px}
+ .page-hero{height:200px}
+ .page-hero .wrap{padding-bottom:28px}
  .service-detail{padding:56px 0}
  .service-detail:nth-of-type(even) .photo{order:0}
  .plans-table thead{display:none}
