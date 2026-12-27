@@ -86,7 +86,8 @@ section{padding:128px 0}
 .support-path li.path-goal:before{background:var(--gold)}
 .support-path h3{font-size:16px;color:var(--navy);line-height:1.8}
 .support-path p{font-size:13px;color:var(--muted)}
-.goal-solo{grid-template-columns:minmax(0,720px)}
+.goal-solo{grid-template-columns:minmax(0,1fr)}
+.goal-solo .support-path{margin-bottom:0}
 .arch{margin:0}
 .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0}
 
