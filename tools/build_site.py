@@ -158,8 +158,11 @@ COMPARE_ROWS = [
     ('支援内容', 'OTAの更新やサイトコントローラーの操作など、日々の運用作業を代行', '現状の見直しから、料金設定、OTAの運用、改善まで、伴走しながら自走を支援'),
     ('料金', '月額約10万円〜（税別）', '宿の状況をうかがい、個別にご案内'),
 ]
-compare_html = ('<table class="compare-table"><thead><tr><td></td><th scope="col">業務代行</th><th scope="col">伴走・自走支援</th></tr></thead><tbody>'
-                + ''.join(f'<tr><th scope="row">{h}</th><td data-column="業務代行">{a}</td><td data-column="伴走・自走支援">{b}</td></tr>' for h, a, b in COMPARE_ROWS) + '</tbody></table>')
+STYLE_LABELS = ['こんな宿に', 'お悩み', '支援内容', '料金']
+compare_html = ('<div class="styles-grid">' + ''.join(
+    f'<article class="style-col"><h3>{name}</h3><dl class="style-list">'
+    + ''.join(f'<div><dt>{h}</dt><dd>{row[idx]}</dd></div>' for h, row in zip(STYLE_LABELS, COMPARE_ROWS)) + '</dl></article>'
+    for name, idx in [('業務代行', 1), ('伴走・自走支援', 2)]) + '</div>')
 PRICES = [('業務代行', '月額約10万円〜（税別）。部屋数、利用中のOTAの数、代行する範囲に応じてお見積もりします。'),
           ('伴走・自走支援', '宿の規模と現状をうかがったうえで、個別にご案内します。')]
 FAQ = [('相談はどのように進みますか？', 'オンライン（30分ほど）で、無料でご相談いただけます。メール・お電話でも承ります。'),
