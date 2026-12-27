@@ -382,8 +382,7 @@ section{padding:128px 0}
 .services-area p{font-size:15px;color:var(--navy)}
 
 /* Service: lead + two support styles */
-.support-styles{padding-top:0}
-.styles-inner{padding-top:96px;border-top:1px solid var(--line)}
+.support-styles{background:#fff}
 .svc-lead{max-width:760px;margin-bottom:88px;font-size:16px;line-height:2.1}
 .styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .style-col h3{padding-bottom:16px;border-bottom:1px solid var(--navy);font-size:20px;font-weight:500;color:var(--navy)}
@@ -430,7 +429,6 @@ section{padding:128px 0}
  .svc-lead{margin-bottom:56px;font-size:15px}
  .styles-grid{grid-template-columns:1fr;gap:48px}
  .style-col h3{font-size:18px}
- .styles-inner{padding-top:64px}
  .price-block{margin-top:64px}
  .price-list div{grid-template-columns:1fr;gap:4px;padding:18px 0}
  .svc-more{margin-top:40px;padding-top:32px}
