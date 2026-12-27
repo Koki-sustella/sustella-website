@@ -446,3 +446,6 @@ section{padding:128px 0}
  .work-voice{padding-left:20px}
  .works-links{margin-top:64px}
 }
+.work-photo{margin:0 0 40px}
+.work-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+@media (max-width:760px){.work-photo{margin-bottom:32px}}

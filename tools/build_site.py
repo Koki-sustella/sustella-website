@@ -218,7 +218,7 @@ faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式
 # ---------- Works ----------
 # 実績を足すときは、WORKS に同じ形の dict を1件追加する。
 WORKS = [
-    {'id': 'izutsuya', 'name': '料理旅館 井筒屋様',
+    {'id': 'izutsuya', 'name': '料理旅館 井筒屋様', 'photo': 'work-izutsuya', 'photo_alt': '料理旅館 井筒屋の玄関。木の看板と暖簾が夜の明かりに照らされている',
      'facts': [('所在地', '京都府与謝野町'), ('業態', '料理旅館'), ('支援開始', '2026年11月'), ('支援内容', '伴走・自走支援（現状の見直し、料金設定、OTAの運用、公式サイトの修正）')],
      'background': '宿の仕事に追われ、新しい予約サイトの登録まで手が回らない状況でした。宿泊料金の決め方にも悩まれていました。',
      'approach': '支援を始める前に現地を訪ね、実際に宿泊して、宿の様子や女将の考えをうかがいました。',
@@ -229,6 +229,7 @@ WORKS = [
 ]
 works_html_items = ''.join(
     f'<article class="work reveal" id="{w["id"]}"><h2>{w["name"]}</h2>'
+    + (f'<figure class="work-photo">{pic(w["photo"], w["photo_alt"], 1600, 1067)}</figure>' if w.get('photo') else '') +
     f'<dl class="company-facts work-facts">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in w["facts"])}</dl>'
     f'<h3>ご相談の背景</h3><p>{w["background"]}</p>'
     f'<h3>取り組んだこと</h3><p>{w["approach"]}</p><ul class="service-scope work-scope">{"".join(f"<li>{STAR}<span><strong>{h}</strong>：{t}</span></li>" for h, t in w["actions"])}</ul>'
