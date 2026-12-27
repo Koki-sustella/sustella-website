@@ -90,7 +90,7 @@ section{padding:128px 0}
 .goal-solo .support-path{margin-bottom:0}
 @media (min-width:761px){
 .support-path{border-top:0;position:relative;gap:0}
-.support-path:before{content:"";position:absolute;top:0;left:16.667%;right:16.667%;border-top:1px solid var(--line)}
+.support-path:before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
 .support-path li{text-align:center}
 .support-path li:before{left:50%;transform:translateX(-50%)}
 }
