@@ -13,6 +13,7 @@ WSTAR = '<svg viewBox="-1 -1 2 2" aria-hidden="true"><path d="M0-1 .315-.315 1 0
 DESC = 'SUSTELLAは、宿泊・サービス業を専門とした伴走、自走支援型のコンサルティング会社です。レベニューマネジメント、ブランディング、人材育成・仕組みづくりを通じて、お宿様の成長を支えます。'
 MAILTO = 'mailto:partner@sustella-jp.com?subject=SUSTELLA%E3%80%80%E3%81%94%E7%9B%B8%E8%AB%87'
 PDF = '株式会社SUSTELLA 会社案内_202610.pdf'
+SHOW_PROFILE_PDF = False  # 会社案内PDFのリンクを出すときは True にする
 
 NAV = [('/', 'TOP', 'home'), ('/service/', 'サービス内容', 'service'), ('/works/', '支援実績', 'works'), ('/about/', 'SUSTELLAについて', 'about'), ('/#process', '支援の流れ', None),
        ('/#articles', '記事・コラム', None), ('/company/', '会社概要', 'company')]
@@ -202,10 +203,11 @@ about_html = page('/about/', 'SUSTELLAについて｜株式会社SUSTELLA',
                   'その宿らしさを大切に、自らの力で成長し続ける宿へ。SUSTELLAが目指す姿、大切にする行動、代表取締役 村越 加苗のプロフィールをご紹介します。', about, current='about')
 
 # ---------- Company ----------
+PROFILE_LINK = (f'<a class="profile-download reveal" aria-label="会社案内PDFをダウンロード" href="/{PDF}" download="{PDF}"><span><strong>COMPANY PROFILE</strong><small>会社案内 ／ PDF ／ 1.9 MB</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></a>') if SHOW_PROFILE_PDF else ''
 company = f'''{page_hero("page-company", "COMPANY PROFILE", "会社概要", sp="page-company-sp")}
 <section class="company-profile" id="company"><div class="wrap company-solo">
 <dl class="company-facts reveal"><div><dt>社名</dt><dd>株式会社SUSTELLA</dd></div><div><dt>設立</dt><dd>2026年10月1日</dd></div><div><dt>所在地</dt><dd>〒530-0017<br>大阪府大阪市北区角田町8-1<br>大阪梅田ツインタワーズ・ノース19階</dd></div><div><dt>代表者</dt><dd>代表取締役　村越 加苗</dd></div><div><dt>適格請求書発行事業者<br>登録番号</dt><dd>T9120001289488</dd></div><div><dt>事業内容</dt><dd>宿泊業・サービス業を対象としたレベニューマネジメントおよびブランディングのコンサルティング、OTA運用代行、人材育成</dd></div><div><dt>対応エリア</dt><dd>大阪を拠点に全国</dd></div><div><dt>お問い合わせ</dt><dd><a href="mailto:partner@sustella-jp.com">partner@sustella-jp.com</a><br><a href="tel:0676688645">06-7668-8645</a></dd></div></dl>
-<a class="profile-download reveal" aria-label="会社案内PDFをダウンロード" href="/{PDF}" download="{PDF}"><span><strong>COMPANY PROFILE</strong><small>会社案内 ／ PDF ／ 1.9 MB</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></a></div></section>
+{PROFILE_LINK}</div></section>
 {CTA_BAND}'''
 company_html = page('/company/', '会社概要｜株式会社SUSTELLA', '株式会社SUSTELLAの会社概要。大阪梅田を拠点に、宿泊業・サービス業を対象としたレベニューマネジメントおよびブランディングのコンサルティングを行っています。', company, current='company')
 
