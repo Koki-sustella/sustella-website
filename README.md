@@ -4,6 +4,9 @@ SUSTELLA公式ホームページ
 ## 構成
 
 - `site/`：Cloudflareに公開するHP、PDF、フォント、アクセス解析の案内
+  - ページ：トップ（`index.html`）、`service/`、`about/`、`company/`、`contact/`（各フォルダの `index.html`）
+  - `site/assets/site.css`・`site/assets/site.js`：全ページ共通のデザインとメニュー
+  - `site/assets/photos/`：宣材写真（WebP＋JPEG、位置情報などのメタデータは削除済み）
 - `site/data/note.json`：noteの最新3記事まで（現在は2記事）
 - `site/assets/note.js`：タイトル・日付・サムネイルをカード表示
 - `scripts/update_note.py`：公式RSSをJSONに変換。外部ライブラリー不要
@@ -44,7 +47,7 @@ DNS・メール用レコードの再設定は不要です。
 
 このリポジトリは公開用ファイルのみを含み、内部の制作メモ、過去の原稿、認証情報は含めません。
 計測はGA4（`G-V0Z1WVBZR7`）で、公開ドメインのみ有効です。ローカル・pages.devでは計測しません。
-トップページは検索公開済みです（canonical・OGP・JSON-LD・`site/sitemap.xml`）。`analytics-info.html` のみ `noindex` を維持し、サイトマップにも含めません。
+全ページを検索公開しています（各ページのcanonical・OGP、トップのJSON-LD、`site/sitemap.xml`）。`analytics-info.html` のみ `noindex` を維持し、サイトマップにも含めません。
 `sustella-home.pages.dev` から本番ドメインへの301転送は、Cloudflareダッシュボードの Bulk Redirects で設定します（Pagesの `_redirects` はドメイン単位の転送に非対応）。
 
 ## 費用
@@ -55,7 +58,7 @@ DNS・メール用レコードの再設定は不要です。
 
 Python 3.12以上で `python -m unittest discover -s tests -v` を実行します。
 RSS更新は `python scripts/update_note.py`。ローカルのRSSで確認するときは `--input <RSSファイル>` を指定できます。
-ブラウザーで `site/index.html` を直接開く場合は初期カードを表示し、HTTPで開いた場合は最新のJSONを読み込みます。
+画像・CSSはサイトのルートからのパス（`/assets/...`）で読み込むため、確認は `python -m http.server 8000 -d site` で起動し、`http://localhost:8000/` を開きます（HTMLファイルを直接開くとデザインが崩れます）。noteの記事カードは最新のJSONを読み込みます。
 
 ## 公式資料
 

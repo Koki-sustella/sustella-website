@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.sustella-jp.com/</loc>
-    <lastmod>2026-10-23</lastmod>
-  </url>
+  <url><loc>https://www.sustella-jp.com/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.sustella-jp.com/service/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.sustella-jp.com/about/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.sustella-jp.com/company/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.sustella-jp.com/contact/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
