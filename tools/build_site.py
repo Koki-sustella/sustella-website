@@ -164,8 +164,7 @@ PRICES = [('業務代行', '月額約10万円〜（税別）。部屋数、利�
           ('伴走・自走支援', '宿の規模と現状をうかがったうえで、個別にご案内します。')]
 FAQ = [('大阪以外の宿でも依頼できますか？', 'はい、全国の宿に対応しています。普段はオンラインで進め、必要に応じて現地にうかがいます。'),
        ('部屋数の少ない旅館でも依頼できますか？', 'はい、小規模な旅館やホテルも支援しています。レベニューマネジメントが初めての宿でも、現状の見直しから一緒に進めます。'),
-       ('OTAの更新作業だけを頼めますか？', 'はい、自社でレベニューマネジメントを行っている宿には、更新作業だけの代行も承っています。スポットと継続のどちらもご相談いただけます。'),
-       ('レベニューマネジメントとは何ですか？', '需要に合わせて価格と販売先を調整し、宿の収益を高める取り組みです。混む日と空く日で料金を変えるのも、その一つです。')]
+       ('OTAの更新作業だけを頼めますか？', 'はい、自社でレベニューマネジメントを行っている宿には、更新作業だけの代行も承っています。スポットと継続のどちらもご相談いただけます。')]
 service = f'''{page_hero("page-service", "SERVICES", "サービス内容")}
 <section class="support-styles" id="support-styles" aria-labelledby="styles-title"><div class="wrap"><p class="svc-lead reveal">株式会社SUSTELLAは、大阪市北区を拠点に、全国のホテル・旅館を支援しています。宿の体制に合わせて、日々の業務の代行と、伴走しながら自走を支援するコンサルティングを行います。</p>
 <div class="section-head reveal"><div><p class="eyebrow">SUPPORT STYLES</p><h2 id="styles-title">宿に合わせた2つの支援</h2></div></div>
@@ -213,7 +212,7 @@ faq = f'''{page_hero("page-service", "FAQ", "よくあるご質問")}
 <section class="faq-page"><div class="wrap works-wrap"><div class="faq-list reveal">{"".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)}</div>
 <div class="plans-consult works-links reveal"><a class="btn" href="/service/">サービス内容を見る</a><a class="btn" href="/works/">支援実績を見る</a></div></div></section>
 {CTA_BAND}'''
-faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式会社SUSTELLAへのよくあるご質問。対応エリア、部屋数の少ない旅館への支援、OTAの更新作業のみのご依頼、レベニューマネジメントについてお答えします。', faq, current='service')
+faq_html = page('/faq/', 'よくあるご質問｜株式会社SUSTELLA', '株式会社SUSTELLAへのよくあるご質問。対応エリア、部屋数の少ない旅館への支援、OTAの更新作業のみのご依頼についてお答えします。', faq, current='service')
 
 # ---------- Works ----------
 # 実績を足すときは、WORKS に同じ形の dict を1件追加する。
