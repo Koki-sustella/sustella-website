@@ -1,0 +1,3 @@
+# 営業フォーム用の短いURL。GA4では sales / form として計測する
+/mini /?utm_source=sales&utm_medium=form&utm_campaign=202612_mini 302
+/mini/ /?utm_source=sales&utm_medium=form&utm_campaign=202612_mini 302
