@@ -36,3 +36,10 @@
   targets.forEach(el=>observer.observe(el));
  }else{targets.forEach(el=>el.classList.add('is-visible'));}
 })();
+
+/* GA4: count taps on email / phone links as enquiries. Sends only the method (email or phone), never the address or number. */
+document.addEventListener('click',event=>{
+ const link=event.target.closest&&event.target.closest('a[href^="mailto:"],a[href^="tel:"]');
+ if(!link||typeof window.gtag!=='function')return;
+ window.gtag('event','contact_click',{contact_method:link.protocol==='tel:'?'phone':'email',transport_type:'beacon'});
+});
