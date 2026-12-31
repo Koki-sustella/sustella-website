@@ -265,7 +265,7 @@ works_html = page('/works/', '支援実績｜株式会社SUSTELLA', '株式会�
 # ---------- Downloads ----------
 MATERIALS = [
     ('web-sales-support-mini', 'WEB販売サポート <span>mini</span>', 'WEB販売サポート mini', '1ヶ月の短期集中型WEB販売支援。宿泊プランや写真、販売サイトの掲載情報を整え、更新作業まで行います。', 'PDF ／ A4・1ページ ／ 約1.5 MB'),
-    ('web-sales-support', 'WEB販売サポート', 'WEB販売サポート', '宿泊業界の専門知識と運用ノウハウを活かし、施策提案から日々の販売実務まで一貫して支援します。', 'PDF ／ A3見開き・2ページ ／ 約2.3 MB'),
+    ('web-sales-support', 'WEB販売サポート', 'WEB販売サポート', '宿泊業界の専門知識と運用ノウハウを活かし、施策提案から日々の販売実務まで一貫して支援します。', 'PDF ／ A3見開き・2ページ ／ 約1.7 MB'),
 ]
 mat_html = ''.join(
     f'<article class="material reveal"><a class="material-preview" href="/downloads/{k}.pdf" target="_blank" rel="noopener" aria-label="{plain}のPDFを閲覧（別のタブ）"><img src="/downloads/{k}-cover.jpg" alt="{plain}のご案内表紙" width="800" height="1132" loading="lazy" decoding="async"></a>'
